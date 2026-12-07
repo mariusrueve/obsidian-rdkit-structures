@@ -1,6 +1,6 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { Drawer, describeParseError, hillFormula, parseMatches } from '../src/worker/draw';
+import { Drawer, cropToDrawing, describeParseError, hillFormula, parseMatches, viewBoxSize } from '../src/worker/draw';
 import type { DrawOptions, DrawResult } from '../src/engine/protocol';
 import { loadRDKit } from './rdkit';
 
@@ -48,6 +48,9 @@ void test('draws reaction SMILES with agents, and reaction SMARTS', async () => 
 	for (const agents of ['[H+]', '[Pd].CCN(CC)CC', 'OS(=O)(=O)O']) {
 		const withAgents = ok(drawer.draw({ notation: 'reaction', input: `CCO.CC(=O)O>${agents}>CCOC(C)=O` }, options));
 		assert.doesNotMatch(withAgents.svg, /\bnan\b/i);
+		// Cropped to the drawing: no taller than the same reaction without agents plus room for them.
+		const size = viewBoxSize(withAgents.svg);
+		assert.ok(size && size.height < 130, `height ${size?.height}`);
 	}
 	const plain = ok(drawer.draw({ notation: 'reaction', input: 'CCO.CC(=O)O>>CCOC(C)=O' }, options));
 	assert.doesNotMatch(plain.svg, /\bnan\b/i);
@@ -136,4 +139,12 @@ void test('parseMatches handles none, one and many', () => {
 	assert.deepEqual(parseMatches('{}'), { atoms: [], bonds: [] });
 	assert.deepEqual(parseMatches('{"atoms":[2,1],"bonds":[0]}'), { atoms: [1, 2], bonds: [0] });
 	assert.deepEqual(parseMatches('[{"atoms":[1],"bonds":[]},{"atoms":[1,3],"bonds":[2]}]'), { atoms: [1, 3], bonds: [2] });
+});
+
+void test('cropToDrawing fits the viewBox to the paths', () => {
+	const svg = "<svg width='200px' height='100px' viewBox='0 0 200 100'><path d='M 50,40 L 70,60' /><path class='atom-0' d='M 60 45\nQ 62 47, 64 49' /></svg>";
+	const cropped = cropToDrawing(svg, 2);
+	assert.match(cropped, /viewBox='48 38 24 24'/);
+	assert.match(cropped, /width='24px' height='24px'/);
+	assert.equal(cropToDrawing('<svg viewBox="0 0 10 10"></svg>', 2), '<svg viewBox="0 0 10 10"></svg>');
 });

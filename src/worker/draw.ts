@@ -264,6 +264,8 @@ export class Drawer {
 						fixedBondLength: FLEXIBLE_BOND_LENGTH * options.scale,
 					}),
 				);
+				// The fixed canvas leaves empty bands around the drawing; trim them.
+				svg = cropToDrawing(svg, 6 * options.scale);
 			}
 			if (NAN_COORDINATE.test(svg)) return { ok: false, message: 'RDKit could not lay out this reaction' };
 			return { ok: true, svg: recolourBlack(svg, options) };
@@ -323,6 +325,39 @@ export function viewBoxSize(svg: string): { width: number; height: number } | un
 	const height = box?.[3];
 	if (width === undefined || height === undefined || !(width > 0) || !(height > 0)) return undefined;
 	return { width, height };
+}
+
+/**
+ * Shrink an RDKit SVG's viewBox to the bounding box of its paths plus `margin`. RDKit draws
+ * everything, labels included, as paths of absolute coordinate pairs. Returns `svg` unchanged
+ * when nothing can be measured.
+ */
+export function cropToDrawing(svg: string, margin: number): string {
+	let minX = Infinity;
+	let minY = Infinity;
+	let maxX = -Infinity;
+	let maxY = -Infinity;
+	for (const [, d = ''] of svg.matchAll(/\sd=['"]([^'"]*)['"]/g)) {
+		const numbers = d.match(/-?\d+(?:\.\d+)?/g)?.map(Number) ?? [];
+		for (let i = 0; i + 1 < numbers.length; i += 2) {
+			const x = numbers[i] ?? NaN;
+			const y = numbers[i + 1] ?? NaN;
+			if (!Number.isFinite(x) || !Number.isFinite(y)) continue;
+			minX = Math.min(minX, x);
+			maxX = Math.max(maxX, x);
+			minY = Math.min(minY, y);
+			maxY = Math.max(maxY, y);
+		}
+	}
+	if (!(maxX > minX) || !(maxY > minY)) return svg;
+	const x = Math.floor(minX - margin);
+	const y = Math.floor(minY - margin);
+	const width = Math.ceil(maxX + margin) - x;
+	const height = Math.ceil(maxY + margin) - y;
+	return svg
+		.replace(/viewBox=['"][^'"]*['"]/, `viewBox='${x} ${y} ${width} ${height}'`)
+		.replace(/(<svg[^>]*?\s)width=['"][^'"]*['"]/, `$1width='${width}px'`)
+		.replace(/(<svg[^>]*?\s)height=['"][^'"]*['"]/, `$1height='${height}px'`);
 }
 
 function release(handles: Handle[]): void {

@@ -4,6 +4,14 @@ Draw chemical structures in Obsidian from **SMILES**, **SMARTS** and **reaction 
 by [RDKit](https://www.rdkit.org). Highlight substructures and show molecular properties, in
 Reading view and Live Preview, on desktop and mobile.
 
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="docs/preview-dark.jpg">
+  <img src="docs/preview-light.jpg" alt="An Obsidian note showing ibuprofen, naproxen and flurbiprofen with their carboxylic acid groups highlighted and their formula, molecular weight and cLogP listed below each, then a Suzuki coupling to flurbiprofen with Pd over the arrow, then a SMARTS pattern for a carboxylic acid.">
+</picture>
+
+The note behind this picture is [examples/profens.md](examples/profens.md). The smallest block is
+one line:
+
 ~~~markdown
 ```smiles
 CC(=O)Oc1ccccc1C(=O)O aspirin
@@ -141,7 +149,7 @@ Requires Obsidian 1.13 or later.
 ```bash
 npm ci
 npm run check        # typecheck, lint (eslint-plugin-obsidianmd), tests, build, bundle check
-npm run vault        # build into .dev-vault/ with examples/demo.md; open it as a vault
+npm run vault        # build into .dev-vault/ with the notes in examples/; open it as a vault
 npm run vault:watch  # the same, rebuilding on change
 ```
 
