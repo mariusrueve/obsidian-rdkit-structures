@@ -1,0 +1,9 @@
+{
+	"id": "rdkit-structures",
+	"name": "RDKit Structures",
+	"version": "0.1.0",
+	"minAppVersion": "1.13.0",
+	"description": "Render SMILES, SMARTS and reaction SMILES code blocks as chemical structures with RDKit, with substructure highlighting and molecular properties.",
+	"author": "Marius Rüve",
+	"isDesktopOnly": false
+}

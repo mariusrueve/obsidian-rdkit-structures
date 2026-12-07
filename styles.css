@@ -1,0 +1,150 @@
+/* RDKit Structures: every rule is scoped to .rdkit-structures, the class on each code block. */
+
+.rdkit-structures {
+	margin: var(--size-4-2) 0;
+}
+
+.rdkit-structures .rdkit-grid {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: flex-end;
+	gap: var(--size-4-4);
+}
+
+.rdkit-structures .rdkit-cell {
+	display: flex;
+	flex-direction: column;
+	align-items: center;
+	max-width: 100%;
+	min-width: 0;
+}
+
+.rdkit-structures .rdkit-drawing {
+	max-width: 100%;
+	border-radius: var(--radius-s);
+}
+
+.rdkit-structures .rdkit-svg {
+	display: block;
+	max-width: 100%;
+	height: auto;
+}
+
+.rdkit-structures.rdkit-light-card .rdkit-drawing {
+	background: #ffffff;
+	padding: var(--size-4-2);
+}
+
+.rdkit-structures .rdkit-label {
+	margin-top: var(--size-2-2);
+	font-size: var(--font-ui-small);
+	color: var(--text-normal);
+	text-align: center;
+	overflow-wrap: anywhere;
+}
+
+.rdkit-structures .rdkit-pattern {
+	margin-top: var(--size-2-2);
+	font-size: var(--font-ui-smaller);
+	color: var(--text-muted);
+	overflow-wrap: anywhere;
+}
+
+.rdkit-structures .rdkit-caption {
+	margin-top: var(--size-4-2);
+	font-size: var(--font-ui-small);
+	color: var(--text-muted);
+}
+
+.rdkit-structures .rdkit-props {
+	margin-top: var(--size-2-2);
+	font-size: var(--font-ui-smaller);
+	border-collapse: collapse;
+	color: var(--text-muted);
+}
+
+.rdkit-structures .rdkit-props th,
+.rdkit-structures .rdkit-props td {
+	padding: 0 var(--size-2-2);
+	border: none;
+	background: none;
+	font-variant-numeric: tabular-nums;
+}
+
+.rdkit-structures .rdkit-props th {
+	text-align: right;
+	font-weight: var(--font-semibold);
+}
+
+.rdkit-structures .rdkit-props td {
+	text-align: left;
+	color: var(--text-normal);
+}
+
+.rdkit-structures .rdkit-note {
+	margin-top: var(--size-2-2);
+	font-size: var(--font-ui-smaller);
+	color: var(--text-faint);
+}
+
+.rdkit-structures .rdkit-warning {
+	margin-bottom: var(--size-2-2);
+	font-size: var(--font-ui-smaller);
+	color: var(--text-warning);
+}
+
+.rdkit-structures .rdkit-empty {
+	color: var(--text-faint);
+	font-size: var(--font-ui-small);
+}
+
+/* Shown only if a drawing takes a moment, so fast drawings do not flicker. */
+.rdkit-structures .rdkit-loading {
+	color: var(--text-faint);
+	font-size: var(--font-ui-smaller);
+	opacity: 0;
+	animation: rdkit-structures-appear 0s linear 0.3s forwards;
+}
+
+@keyframes rdkit-structures-appear {
+	to {
+		opacity: 1;
+	}
+}
+
+.rdkit-structures .rdkit-props sub,
+.rdkit-structures .rdkit-props sup {
+	font-size: 0.75em;
+	line-height: 0;
+}
+
+/* Errors line up at the top; drawings line up at the bottom, so their labels share a row. */
+.rdkit-structures .rdkit-cell.is-error {
+	align-self: flex-start;
+	align-items: stretch;
+	max-width: 100%;
+}
+
+.rdkit-structures .rdkit-error-message {
+	color: var(--text-error);
+	font-size: var(--font-ui-small);
+}
+
+.rdkit-structures .rdkit-error-source {
+	margin: var(--size-2-2) 0 0;
+	padding: var(--size-2-2) var(--size-4-2);
+	font-size: var(--font-ui-smaller);
+	white-space: pre;
+	overflow-x: auto;
+}
+
+.rdkit-structures .rdkit-caret {
+	color: var(--text-error);
+}
+
+/* The probe theme.ts uses to read theme colours; never visible. */
+.rdkit-structures-colour-probe {
+	position: absolute;
+	visibility: hidden;
+	pointer-events: none;
+}
