@@ -127,7 +127,7 @@ The command **Restart the drawing engine** starts RDKit afresh and redraws every
   build provenance. To check a downloaded file:
 
   ```bash
-  gh attestation verify main.js -R <owner>/<repo>
+  gh attestation verify main.js -R mariusrueve/obsidian-rdkit-structures
   ```
 
 `main.js` is about 10 MB because it contains RDKit. RDKit starts only when a note with a chemistry
@@ -139,7 +139,7 @@ From Obsidian: **Settings → Community plugins → Browse**, search for **RDKit
 **Install** and **Enable**.
 
 Before the plugin is in the directory, install it with [BRAT](https://github.com/TfTHacker/obsidian42-brat)
-using this repository's URL. To install by hand, download `main.js`, `manifest.json` and
+using `mariusrueve/obsidian-rdkit-structures`. To install by hand, download `main.js`, `manifest.json` and
 `styles.css` from the latest release into `<vault>/.obsidian/plugins/rdkit-structures/`.
 
 Requires Obsidian 1.13 or later.
