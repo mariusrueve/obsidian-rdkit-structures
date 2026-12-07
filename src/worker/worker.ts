@@ -1,12 +1,13 @@
 /**
- * The RDKit worker. scripts/build.mjs bundles this file, RDKit.js and RDKit's WASM (as bytes) into
+ * The RDKit worker. scripts/build.mjs bundles this file, RDKit.js and RDKit's WASM (gzipped) into
  * one script that main.js starts from a Blob URL. Nothing is fetched and no file is read: the
  * engine is fully contained in the plugin's main.js.
  */
 import initRDKitModule from '@rdkit/rdkit';
-import wasmBinary from '@rdkit/rdkit/RDKit_minimal.wasm';
+import compressedWasm from 'virtual:rdkit-wasm-gzip';
 import type { DrawRequest, WorkerMessage } from '../engine/protocol';
 import { Drawer } from './draw';
+import { gunzip } from './gunzip';
 import { loadRDKit } from './load';
 
 interface WorkerScope {
@@ -23,7 +24,7 @@ function post(message: WorkerMessage): void {
 async function start(): Promise<void> {
 	let drawer: Drawer;
 	try {
-		const rdkit = await loadRDKit(initRDKitModule, wasmBinary);
+		const rdkit = await loadRDKit(initRDKitModule, await gunzip(compressedWasm));
 		drawer = new Drawer(rdkit);
 	} catch (error) {
 		post({ type: 'init-failed', reason: error instanceof Error ? error.message : String(error) });

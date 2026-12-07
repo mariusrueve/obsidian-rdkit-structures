@@ -18,7 +18,8 @@ forbid('http(s) URL', /["'`]https?:\/\/[^"'`\s]+/g);
 
 const { size } = await stat('main.js');
 const mb = size / 1024 / 1024;
-if (mb > 16) failures.push(`main.js is ${mb.toFixed(1)} MB (limit 16 MB)`);
+// Obsidian Sync's Standard plan does not sync files over 5 MB, and the community review warns about them.
+if (size > 5_000_000) failures.push(`main.js is ${mb.toFixed(1)} MB; it must stay under 5 MB for Obsidian Sync`);
 
 if (failures.length) {
 	console.error(`main.js check failed:\n  ${failures.join('\n  ')}`);

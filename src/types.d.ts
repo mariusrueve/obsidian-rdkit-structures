@@ -1,7 +1,7 @@
-/** WASM files are bundled as bytes by esbuild's `binary` loader (scripts/build.mjs). */
-declare module '*.wasm' {
-	const bytes: Uint8Array;
-	export default bytes;
+/** RDKit's WASM, gzipped and embedded as bytes by scripts/worker-build.mjs. */
+declare module 'virtual:rdkit-wasm-gzip' {
+	const gzipped: Uint8Array;
+	export default gzipped;
 }
 
 /** The worker script, built and embedded by scripts/build.mjs. */

@@ -1,6 +1,6 @@
 {
   "name": "rdkit-structures",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "private": true,
   "description": "Obsidian plugin: render SMILES, SMARTS and reaction SMILES code blocks as chemical structures with RDKit.",
   "license": "MIT",
@@ -26,6 +26,7 @@
     "esbuild": "0.28.2",
     "eslint": "10.16.0",
     "eslint-plugin-obsidianmd": "0.6.0",
+    "fflate": "0.8.3",
     "globals": "17.15.0",
     "happy-dom": "21.0.4",
     "obsidian": "1.16.0",

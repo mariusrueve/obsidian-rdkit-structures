@@ -2,7 +2,8 @@
 
 `main.js` of RDKit Structures contains the software below, bundled unmodified from the
 [`@rdkit/rdkit`](https://www.npmjs.com/package/@rdkit/rdkit) npm package, version **2026.9.3**
-(`RDKit_minimal.js` and `RDKit_minimal.wasm`). Their licenses follow.
+(`RDKit_minimal.js` and `RDKit_minimal.wasm`, the latter gzipped), and fflate **0.8.3**, which
+unzips the WebAssembly where the platform cannot. Their licenses follow.
 
 | Component | Where it comes from | License |
 | --- | --- | --- |
@@ -11,6 +12,7 @@
 | Telex font (glyph outlines RDKit uses to draw atom labels) | https://github.com/google/fonts/tree/main/ofl/telex | SIL Open Font License 1.1 |
 | Emscripten runtime (the JavaScript loader of the WASM module) | https://github.com/emscripten-core/emscripten | MIT (or University of Illinois/NCSA) |
 | Boost (header-only parts compiled into RDKit) | https://www.boost.org | Boost Software License 1.0 |
+| fflate (gzip decompression) | https://github.com/101arrowz/fflate | MIT |
 
 ---
 
@@ -312,4 +314,32 @@ SHALL THE COPYRIGHT HOLDERS OR ANYONE DISTRIBUTING THE SOFTWARE BE LIABLE
 FOR ANY DAMAGES OR OTHER LIABILITY, WHETHER IN CONTRACT, TORT OR OTHERWISE,
 ARISING FROM, OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER
 DEALINGS IN THE SOFTWARE.
+```
+
+---
+
+## fflate — MIT
+
+```text
+MIT License
+
+Copyright (c) 2026 Arjun Barrett
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
 ```

@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.1.1
+
+- `main.js` is 3.3 MB instead of 10 MB: RDKit's WebAssembly is embedded gzipped, so the plugin
+  syncs with Obsidian Sync's Standard plan (5 MB per file). RDKit also starts faster.
+- README: the clipboard is written only when you choose a copy item, and never read.
+
 ## 0.1.0
 
 First release.

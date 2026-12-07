@@ -97,7 +97,8 @@ A block holds up to 50 structures, and each line up to 2,000 characters.
 ### Copying
 
 Right-click (or long-press) a structure to copy its SMILES, SMARTS or reaction string, or the
-drawing as SVG.
+drawing as SVG. This is the only time the plugin touches the clipboard: it writes to it when you
+choose a copy item, and never reads it.
 
 ## Settings
 
@@ -116,6 +117,8 @@ The command **Restart the drawing engine** starts RDKit afresh and redraws every
 
 - **No network.** RDKit's WebAssembly module is embedded in `main.js`. The plugin never downloads
   code or data.
+- **Clipboard only on request.** The plugin writes to the clipboard only when you choose a copy
+  item from a structure's menu, and never reads it.
 - **No file access.** The plugin reads only the code blocks Obsidian gives it, and never reads or
   writes vault files.
 - **Isolated engine.** RDKit runs in a Web Worker with a time limit for each drawing. A structure
@@ -130,8 +133,8 @@ The command **Restart the drawing engine** starts RDKit afresh and redraws every
   gh attestation verify main.js -R mariusrueve/obsidian-rdkit-structures
   ```
 
-`main.js` is about 10 MB because it contains RDKit. RDKit starts only when a note with a chemistry
-block is opened.
+`main.js` is about 3.3 MB because it contains RDKit, with its WebAssembly gzipped so the file stays
+under Obsidian Sync's 5 MB limit. RDKit starts only when a note with a chemistry block is opened.
 
 ## Installing
 
